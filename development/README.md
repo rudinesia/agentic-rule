@@ -36,7 +36,7 @@ Setiap dokumen harus **disetujui PM** sebelum lanjut ke tahap berikutnya. Agent 
 | Skill | Output | Fungsi |
 |-------|--------|--------|
 | [`ai-context-doc`](ai-context-doc/SKILL.md) | `[feature]-ai-context.md` | Merangkum PRD, User Story, dan Task menjadi satu *master reference* (< 10 KB): arsitektur, DB & RLS, anti-pattern, file terkait (verified), bug yang sudah difix, roadmap, dan **Session Handoff** antar sesi. |
-| [`git-smart-commit`](git-smart-commit/SKILL.md) | Commit | Membuat commit dari *staged changes* dengan format Conventional Commits dan beberapa flag `-m` (pesan dalam Bahasa Inggris). |
+| [`git-smart-commit`](git-smart-commit/SKILL.md) | Commit | Membuat commit dari *staged changes* dengan format Conventional Commits, dikirim lewat heredoc `git commit -F -` (pesan dalam Bahasa Inggris). |
 
 ## Cara Pakai
 
