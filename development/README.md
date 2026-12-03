@@ -40,7 +40,22 @@ Setiap dokumen harus **disetujui PM** sebelum lanjut ke tahap berikutnya. Agent 
 
 ## Cara Pakai
 
-Salin folder skill yang dibutuhkan ke direktori skill agent Anda (misalnya `.claude/skills/`), lalu minta agent menjalankannya secara berurutan.
+Salin folder skill yang dibutuhkan ke direktori skill agent Anda (misalnya `.claude/skills/`), sesuaikan dengan tech stack proyek (langkah 0), lalu minta agent menjalankannya secara berurutan.
+
+**0. Sesuaikan dengan tech stack (sekali, setelah install)**
+
+Contoh di dalam skill memakai React, TypeScript, TanStack Query, shadcn/ui, dan SQL dengan RLS. Agar cocok dengan codebase Anda, pastikan [Context7 MCP](https://github.com/upstash/context7) aktif, lalu kirim prompt ini ke agent dari root proyek:
+
+```
+Sesuaikan skill development yang baru di-install di .claude/skills/ dengan tech stack codebase ini:
+1. Baca AGENTS.md (jika ada), file dependency beserta lockfile, dan struktur folder untuk mengenali stack dan versinya.
+2. Gunakan Context7 untuk mengambil dokumentasi terbaru yang sesuai dengan versi tersebut.
+3. Tampilkan daftar perubahan per skill dan tunggu persetujuan saya sebelum mengedit.
+4. Perbarui hanya bagian yang terikat stack: library, path file, perintah build/test, contoh kode, dan aturan database. Jangan ubah alur kerja, format output, dan Mandatory Stop.
+Konfirmasi jika ada keraguan, jangan berasumsi.
+```
+
+Ulangi langkah ini jika stack berubah atau ada upgrade versi major.
 
 **1. PRD & User Story**
 
