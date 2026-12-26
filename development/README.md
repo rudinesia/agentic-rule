@@ -13,9 +13,9 @@ Kumpulan skill untuk *vibe coding* dengan AI agent. Skill-skill ini memandu agen
 ## Alur Kerja
 
 ```
-PRD → User Story → UI/UX Spec → Engineering Task → Eksekusi → Git Commit
- │         │            │              │               │
- └─────────┴────────────┴──────────────┴───────────────┘
+PRD → User Story → UI/UX Spec → Engineering Task → Eksekusi → Verify App → Git Commit
+ │         │            │              │               │           │
+ └─────────┴────────────┴──────────────┴───────────────┴───────────┘
               AI Context (rangkuman fase & kondisi modul)
 ```
 
@@ -23,13 +23,14 @@ Setiap dokumen harus **disetujui PM** sebelum lanjut ke tahap berikutnya. Agent 
 
 ## Daftar Skill
 
-### Pipeline dokumen (urut)
+### Pipeline (urut)
 
 | # | Skill | Output | Fungsi |
 |---|-------|--------|--------|
 | 1 | [`prd-user-story`](prd-user-story/SKILL.md) | `[modul]-prd.md`, `[modul]-user-story.md` | Kebutuhan produk: goals, functional/non-functional requirement, data model, edge case, dan user story dengan acceptance criteria Gherkin. |
 | 2 | [`ui-ux-spec`](ui-ux-spec/SKILL.md) | `[modul]-ui-spec.md` | Blueprint tampilan berbasis teks: user flow, wireframe ASCII (desktop & mobile), component breakdown (EXIST/NEW), interaction states. |
 | 3 | [`engineering-task-gen`](engineering-task-gen/SKILL.md) | `[modul]-task.md` | Blueprint eksekusi step-by-step: urutan DB → hooks → UI → page, draft SQL/TypeScript, acceptance criteria, dan QA akhir. |
+| 4 | [`verify-app`](verify-app/SKILL.md) | `.verify/`, laporan bukti (HTML/PDF) | Setelah task dieksekusi: menjalankan aplikasi seperti user sungguhan dan membuktikan setiap acceptance criteria dengan screenshot, transkrip, dan query hanya-baca. Berlaku untuk stack apa pun. |
 
 ### Pendukung
 
@@ -77,11 +78,35 @@ Agent membaca `AGENTS.md` dan `[feature]-ai-context.md`, memverifikasi file yang
 Mulai eksekusi Task 1.1
 ```
 
-**4. AI Context**
+**4. Verify App**
+
+Dijalankan setelah task dieksekusi dan sebelum commit. Kata kunci pemicu: "verifikasi", "uji E2E", "laporan uji".
+
+Pada pemakaian pertama di sebuah repo, minta agent melakukan setup:
+
+```
+Setup verify-app untuk repo ini
+```
+
+Agent mempelajari cara menjalankan aplikasi, mengisi `.verify/config.toml`, dan membuktikan setup dengan satu flow. Anda hanya perlu menjawab pertanyaan soal akun uji dan data yang tidak boleh disentuh, lalu mengisi password di file kredensial (di luar repo). Setelah itu:
+
+```
+Verifikasi fitur [nama fitur]
+```
+
+Butuh Python ≥ 3.11 (Linux, macOS, atau WSL); aplikasi web juga butuh Chrome/Chromium. Folder `.verify/` di-commit; skill-nya tidak perlu diedit per proyek, jadi langkah 0 tidak berlaku untuk skill ini.
+
+Setelah hasil verifikasi sesuai, balas:
+
+```
+Lanjut Commit
+```
+
+**5. AI Context**
 
 Perbarui di akhir setiap sesi (bagian *Session Handoff*) agar sesi berikutnya langsung tahu posisi terakhir. Di sesi baru, minta agent membaca file ini lebih dulu.
 
-**5. Git Smart Commit**
+**6. Git Smart Commit**
 
 Stage perubahan, lalu panggil skill:
 
@@ -103,11 +128,14 @@ development/
 ├── prd-user-story/        # Tahap 1: PRD + User Story
 ├── ui-ux-spec/            # Tahap 2: UI/UX Spec
 ├── engineering-task-gen/  # Tahap 3: Engineering Task
+├── verify-app/            # Tahap 4: Verifikasi (skrip, template, referensi)
 ├── ai-context-doc/        # Rangkuman fase & kondisi modul
 └── git-smart-commit/      # Bantuan commit
 ```
 
-Dokumen yang dihasilkan disimpan di proyek target pada `docs/features/[modul]/`.
+Dokumen yang dihasilkan disimpan di proyek target pada `docs/features/[modul]/`; laporan uji di subfolder `verifikasi/`.
+
+Gagasan peta fitur dan siklus launch, doctor, drive, cleanup di `verify-app` mengacu pada `create-verification-skill` dan `maintain-verification-skill` (MIT, Lauren Tan).
 
 ## Aturan Bersama
 

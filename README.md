@@ -6,7 +6,7 @@ Kumpulan rule, skill, dan prompt untuk agentic AI (vibe coding): dari kebutuhan 
 
 | Folder | Isi | Detail |
 |--------|-----|--------|
-| [`development/`](development/) | Skill alur pengembangan: PRD → User Story → UI/UX Spec → Engineering Task, AI Context untuk merangkum fase dan kondisi modul, dan Git Smart Commit. | [README](development/README.md) |
+| [`development/`](development/) | Skill alur pengembangan: PRD → User Story → UI/UX Spec → Engineering Task → Verify App, AI Context untuk merangkum fase dan kondisi modul, dan Git Smart Commit. | [README](development/README.md) |
 | [`kumpulan-prompt/`](kumpulan-prompt/) | Prompt siap pakai: audit codebase, dokumentasi modul, analisis UI/UX, pembuatan engineering task, menjalankan plan per fase, dan penulisan ulang dokumen. | [README](kumpulan-prompt/README.md) |
 | [`landing-page/`](landing-page/) | Skill landing page: strategi, pola konversi, dan standar teknis. | [README](landing-page/README.md) |
 

@@ -1,0 +1,51 @@
+# Konfigurasi verify-app untuk repo ini. Commit file ini; JANGAN menulis password di sini.
+# Referensi semua kunci: references/config.md di folder skill. ${v.nama} diganti dari [vars].
+
+[app]
+name = "__APP__"                      # slug; menentukan folder cache, bukti, dan kredensial
+surface = "web"                       # web | api | cli | mobile | desktop
+base_url = "${v.fe_url}"
+route_prefix = ""                     # "/#" untuk hash router
+repos = ["."]                         # repo yang revisinya dicatat di setiap bukti
+
+[vars]
+fe_url = "http://localhost:3000"      # TODO
+
+# --- Profil: data siapa yang disentuh ---------------------------------------------------------
+[profiles.shared]                     # stack dan data dev milik user
+disposable = false
+
+# [profiles.fresh]                    # data sekali pakai milik verifikasi
+# disposable = true
+# data_target = "${v.db_name}"
+# vars = { db_name = "__APP___verify", fe_url = "http://localhost:3100" }
+
+[guard]
+protected = []                        # TODO nama DB/folder data milik user yang tidak boleh ditimpa
+
+# --- Service: urut sesuai dependency (DB -> backend -> frontend) --------------------------------
+[[service]]
+name = "web"
+start = "npm run dev"                 # TODO perintah dari dokumentasi repo
+cwd = "."
+port = 3000                           # TODO
+ready_http = "${v.fe_url}/"
+reuse = false                         # true = boleh memakai instance yang sudah jalan (milik user)
+timeout = 90
+
+# --- Penyimpanan data, hanya baca (resep per database: references/stack-recipes.md) -------------
+# [stores.main]
+# kind = "sql"
+# cmd = "sqlite3 -readonly -csv -header data/app.db"
+# format = "csv"
+
+# --- Akun uji: isi kredensial di ~/.config/verify/__APP__/credentials.env ------------------------
+[accounts]
+required = []                         # contoh ["ADMIN"] -> ADMIN_USERNAME dan ADMIN_PASSWORD
+
+# --- Pemeriksaan tambahan untuk doctor (hanya baca) ---------------------------------------------
+# [[check]]
+# name = "CORS mengizinkan origin kita"
+# cmd = "curl -s -o /dev/null -D - -X OPTIONS ${v.api_url}/login -H 'Origin: ${v.fe_url}' -H 'Access-Control-Request-Method: POST'"
+# expect = "(?i)access-control-allow-origin: ${v.fe_url}"
+# hint = "lihat konfigurasi CORS backend"

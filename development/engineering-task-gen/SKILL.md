@@ -160,6 +160,10 @@ AND tablename IN ('[tabel1]', '[tabel2]');
 - [ ] `npm run typecheck` — zero error
 - [ ] Tidak ada `console.error` di browser
 
+### Verifikasi Aplikasi (skill `verify-app`)
+- [ ] Setiap AC di User Story dibuktikan lewat aplikasi yang berjalan, bukan hanya build sukses
+- [ ] Hasil per AC dilaporkan ke PM: TERBUKTI / GAGAL / BELUM DIUJI, beserta lokasi buktinya
+
 ### Docs Update (wajib setelah semua task selesai)
 - [ ] Update `CHANGELOG.md`
 - [ ] Update `ARRUMI-SCHEMA-PROD.sql` jika ada perubahan DB
