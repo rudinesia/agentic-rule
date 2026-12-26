@@ -23,7 +23,7 @@ Strategi dijalankan **sebelum** desain atau kode apa pun. Dua skill lainnya berl
 
 | Skill | Kapan dipakai | Isi |
 |-------|---------------|-----|
-| [`lp-strategy`](lp-stategy/SKILL.md) | Sebelum menulis kode atau layout. Dipicu oleh "landing page", "hero section", "sales page", atau tujuan bisnis seperti "saya ingin lebih banyak klien". | Diagnosis satu tujuan bisnis (lead capture, penjualan langsung, authority/trust, atau filter klien), direktif "One Thing" (satu aksi utama), audit positioning, arsitektur situs dengan halaman sesedikit mungkin, aturan copy hero, dan output arsitektur. |
+| [`lp-strategy`](lp-strategy/SKILL.md) | Sebelum menulis kode atau layout. Dipicu oleh "landing page", "hero section", "sales page", atau tujuan bisnis seperti "saya ingin lebih banyak klien". | Diagnosis satu tujuan bisnis (lead capture, penjualan langsung, authority/trust, atau filter klien), direktif "One Thing" (satu aksi utama), audit positioning, arsitektur situs dengan halaman sesedikit mungkin, aturan copy hero, dan output arsitektur. |
 | [`lp-conversion`](lp-conversion/SKILL.md) | Saat mendesain atau mengkodekan section apa pun: hero, CTA, testimoni, pricing. | Blink Test 50ms, pengurangan beban kognitif (hierarki, navigasi, kepadatan copy), pola layout anti-grid, rekayasa CTA, hierarki social proof, resep micro-interaction, dan aturan konversi per section. |
 | [`lp-technical`](lp-technical/SKILL.md) | Setiap kali menulis markup, CSS, atau JS untuk landing page. | Standar wajib: document shell (meta, OG, canonical), CSS mobile-first, Core Web Vitals, optimasi gambar, aksesibilitas, SEO + AIO, analytics, checklist performa, dan persyaratan handover ke klien. |
 
@@ -45,9 +45,8 @@ Salin folder skill ke direktori skill agent Anda (misalnya `.claude/skills/`). S
 
 ```
 landing-page/
-├── lp-stategy/      # name di frontmatter: lp-strategy
+├── lp-strategy/
 ├── lp-conversion/
 └── lp-technical/
 ```
 
-> Nama folder `lp-stategy` terlewat satu huruf (seharusnya `lp-strategy`), sedangkan `name` di dalam `SKILL.md` sudah benar. Jika agent memuat skill berdasarkan nama folder, samakan keduanya.
