@@ -37,6 +37,7 @@ Setiap dokumen harus **disetujui PM** sebelum lanjut ke tahap berikutnya. Agent 
 | Skill | Output | Fungsi |
 |-------|--------|--------|
 | [`ai-context-doc`](ai-context-doc/SKILL.md) | `[feature]-ai-context.md` | Merangkum PRD, User Story, dan Task menjadi satu *master reference* (< 10 KB): arsitektur, DB & RLS, anti-pattern, file terkait (verified), bug yang sudah difix, roadmap, dan **Session Handoff** antar sesi. |
+| [`panduan-pengguna`](panduan-pengguna/SKILL.md) | Halaman panduan di aplikasi, `panduan-pengguna-ai-context.md` | Panduan pengguna untuk aplikasi Laravel + Inertia + Vue: diagram alur global dan per modul, role yang terlibat, langkah per role, screenshot bertanda, gaya bahasa, dan penyamaran data. |
 | [`git-smart-commit`](git-smart-commit/SKILL.md) | Commit | Membuat commit dari *staged changes* dengan format Conventional Commits, dikirim lewat heredoc `git commit -F -` (pesan dalam Bahasa Inggris). |
 
 ## Cara Pakai
@@ -130,6 +131,7 @@ development/
 ├── engineering-task-gen/  # Tahap 3: Engineering Task
 ├── verify-app/            # Tahap 4: Verifikasi (skrip, template, referensi)
 ├── ai-context-doc/        # Rangkuman fase & kondisi modul
+├── panduan-pengguna/      # Panduan pengguna di aplikasi (template, skrip, referensi)
 └── git-smart-commit/      # Bantuan commit
 ```
 
